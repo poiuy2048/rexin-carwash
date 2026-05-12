@@ -13,7 +13,7 @@
     <div class="grid two">
         {% for category in categories %}
         <article class="card service-card">
-            <img class="card-image" src="{% if loop.index == 1 %}https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80{% elif loop.index == 2 %}https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?auto=format&fit=crop&w=900&q=80{% elif loop.index == 3 %}https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=900&q=80{% else %}https://images.unsplash.com/photo-1605164599901-cf57f5520f8a?auto=format&fit=crop&w=900&q=80{% endif %}" alt="{{ category.name }}">
+            <img class="card-image" src="{% if loop.index == 1 %}https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80{% elif loop.index == 2 %}https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=900&q=80{% elif loop.index == 3 %}https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80{% else %}https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=900&q=80{% endif %}" alt="{{ category.name }}">
             <span class="index">{{ "%02d"|format(loop.index) }}</span>
             <h2>{{ category.name }}</h2>
             <p>{{ category.description }}</p>

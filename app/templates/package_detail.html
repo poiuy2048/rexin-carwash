@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}{{ package.name }} - {{ project_name }}{% endblock %}
+
+{% block content %}
+<section class="page-title">
+    <p class="eyebrow">Package Detail</p>
+    <h1>{{ package.name }}</h1>
+    <p>{{ package.description }}</p>
+</section>
+
+<section class="section detail-layout">
+    <div class="detail-panel">
+        <span class="tag">{{ package.level }}级套餐</span>
+        <h2>¥{{ "%.1f"|format(package.price) }}</h2>
+        <div class="meta detail-meta">
+            <span>服务时长：{{ package.duration_minutes }} 分钟</span>
+            <span>适用车型：{{ package.car_type }}</span>
+            <span>所属分类：{{ package.category.name }}</span>
+        </div>
+        <p>{{ package.description }}</p>
+        <div class="hero-actions">
+            <a class="button primary" href="/booking">预约此套餐</a>
+            <a class="button secondary" href="/packages">返回套餐</a>
+        </div>
+    </div>
+    <img class="detail-image" src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80" alt="{{ package.name }}">
+</section>
+{% endblock %}

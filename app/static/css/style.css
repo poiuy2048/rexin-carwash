@@ -293,6 +293,16 @@ a {
     gap: 20px;
 }
 
+.package-link {
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.package-link:hover {
+    transform: translateY(-2px);
+    border-color: rgba(15, 118, 110, 0.38);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.1);
+}
+
 .price,
 .row-action strong {
     color: var(--primary);
@@ -322,6 +332,43 @@ a {
     justify-content: space-between;
     gap: 24px;
     padding: 22px;
+}
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.8fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+.detail-panel {
+    padding: 28px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.detail-panel h2 {
+    margin: 16px 0;
+    color: var(--primary);
+    font-size: 42px;
+}
+
+.detail-panel p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.detail-meta {
+    margin-bottom: 18px;
+}
+
+.detail-image {
+    display: block;
+    width: 100%;
+    min-height: 360px;
+    object-fit: cover;
+    border-radius: 8px;
 }
 
 .row-title,
@@ -482,6 +529,7 @@ th {
 
     .grid.four,
     .grid.two,
+    .detail-layout,
     .form-card {
         grid-template-columns: 1fr;
     }

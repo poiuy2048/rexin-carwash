@@ -7,16 +7,35 @@
         <h1>热心市民洗车中心</h1>
         <p>为附近车主提供外观清洗、内饰清洁、精洗护理和打蜡镀膜服务。选择套餐，填写信息，即可完成预约。</p>
         <div class="hero-actions">
-            <a class="button primary hero-button" href="/booking">立即预约</a>
             <a class="button secondary hero-button" href="/packages">查看套餐</a>
+            <a class="button secondary hero-button" href="/booking">立即预约</a>
         </div>
     </div>
     <div class="hero-gallery">
-        <img class="hero-gallery-main" src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80" alt="洗车中心正在清洗车辆">
+        <img class="hero-gallery-main" src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80" alt="洗车中心正在清洗车辆">
         <div class="hero-gallery-strip">
-            <img src="https://images.unsplash.com/photo-1597007066704-67bf2068d5b9?auto=format&fit=crop&w=500&q=80" alt="车辆泡沫清洗">
-            <img src="https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?auto=format&fit=crop&w=500&q=80" alt="车辆内饰护理">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=500&q=80" alt="车辆泡沫清洗">
+            <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=500&q=80" alt="车辆内饰护理">
         </div>
+    </div>
+</section>
+
+<section class="section band">
+    <div class="section-heading">
+        <h2>热门套餐</h2>
+        <a href="/packages">全部套餐</a>
+    </div>
+    <div class="grid two">
+        {% for package in packages %}
+        <a class="package-card package-link" href="/packages/{{ package.id }}">
+            <div>
+                <span class="tag">{{ package.level }}</span>
+                <h3>{{ package.name }}</h3>
+                <p>{{ package.description }}</p>
+            </div>
+            <div class="price">¥{{ "%.1f"|format(package.price) }}</div>
+        </a>
+        {% endfor %}
     </div>
 </section>
 
@@ -28,28 +47,9 @@
     <div class="grid four">
         {% for category in categories %}
         <article class="card">
-            <img class="card-image" src="{% if loop.index == 1 %}https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=700&q=80{% elif loop.index == 2 %}https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?auto=format&fit=crop&w=700&q=80{% elif loop.index == 3 %}https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=700&q=80{% else %}https://images.unsplash.com/photo-1605164599901-cf57f5520f8a?auto=format&fit=crop&w=700&q=80{% endif %}" alt="{{ category.name }}">
+            <img class="card-image" src="{% if loop.index == 1 %}https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=700&q=80{% elif loop.index == 2 %}https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=700&q=80{% elif loop.index == 3 %}https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80{% else %}https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=700&q=80{% endif %}" alt="{{ category.name }}">
             <h3>{{ category.name }}</h3>
             <p>{{ category.description }}</p>
-        </article>
-        {% endfor %}
-    </div>
-</section>
-
-<section class="section band">
-    <div class="section-heading">
-        <h2>热门套餐</h2>
-        <a href="/packages">全部套餐</a>
-    </div>
-    <div class="grid two">
-        {% for package in packages %}
-        <article class="package-card">
-            <div>
-                <span class="tag">{{ package.level }}</span>
-                <h3>{{ package.name }}</h3>
-                <p>{{ package.description }}</p>
-            </div>
-            <div class="price">¥{{ "%.1f"|format(package.price) }}</div>
         </article>
         {% endfor %}
     </div>

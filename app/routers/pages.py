@@ -45,6 +45,14 @@ def packages(request: Request, db: Session = Depends(get_db)):
     )
 
 
+@router.get("/packages/{package_id}", response_class=HTMLResponse)
+def package_detail(package_id: int, request: Request, db: Session = Depends(get_db)):
+    package = crud.get_package(db, package_id)
+    if package is None or not package.is_active:
+        raise HTTPException(status_code=404, detail="套餐不存在")
+    return templates.TemplateResponse("package_detail.html", context(request, package=package))
+
+
 @router.get("/booking", response_class=HTMLResponse)
 def booking_page(request: Request, db: Session = Depends(get_db)):
     return templates.TemplateResponse(
