@@ -27,17 +27,14 @@ def dashboard(request: Request, db: Session = Depends(get_db)):
             booking_count=len(bookings),
             package_count=len(packages),
             pending_count=sum(1 for item in bookings if item.status == "待确认"),
-            recent_bookings=bookings[:5],
+            bookings=bookings,
         ),
     )
 
 
-@router.get("/bookings", response_class=HTMLResponse)
-def booking_manage(request: Request, db: Session = Depends(get_db)):
-    return templates.TemplateResponse(
-        "admin/bookings.html",
-        context(request, bookings=crud.get_bookings(db)),
-    )
+@router.get("/bookings")
+def booking_manage():
+    return RedirectResponse("/admin", status_code=303)
 
 
 @router.post("/bookings/{booking_id}/status")
@@ -48,4 +45,4 @@ def change_booking_status(
 ):
     if status in BOOKING_STATUSES:
         crud.update_booking_status(db, booking_id, status)
-    return RedirectResponse("/admin/bookings", status_code=303)
+    return RedirectResponse("/admin", status_code=303)
