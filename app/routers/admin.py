@@ -9,6 +9,7 @@ from app.database import get_db
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 templates = Jinja2Templates(directory="app/templates")
+BOOKING_STATUSES = {"待确认", "已确认", "服务中", "已完成", "已取消"}
 
 
 def context(request: Request, **kwargs):
@@ -45,5 +46,6 @@ def change_booking_status(
     status: str = Form(...),
     db: Session = Depends(get_db),
 ):
-    crud.update_booking_status(db, booking_id, status)
+    if status in BOOKING_STATUSES:
+        crud.update_booking_status(db, booking_id, status)
     return RedirectResponse("/admin/bookings", status_code=303)
