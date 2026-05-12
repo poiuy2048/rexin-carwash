@@ -7,22 +7,15 @@
         <h1>热心市民洗车中心</h1>
         <p>为附近车主提供外观清洗、内饰清洁、精洗护理和打蜡镀膜服务。选择套餐，填写信息，即可完成预约。</p>
         <div class="hero-actions">
-            <a class="button primary hero-cta" href="/booking">立即预约</a>
-            <a class="button secondary" href="/packages">查看套餐</a>
+            <a class="button primary hero-button" href="/booking">立即预约</a>
+            <a class="button secondary hero-button" href="/packages">查看套餐</a>
         </div>
     </div>
-    <div class="hero-panel">
-        <div>
-            <strong>今日推荐</strong>
-            <span>标准焕新套餐</span>
-        </div>
-        <div>
-            <strong>最快服务</strong>
-            <span>20 分钟基础快洗</span>
-        </div>
-        <div>
-            <strong>订单状态</strong>
-            <span>后台实时管理</span>
+    <div class="hero-gallery">
+        <img class="hero-gallery-main" src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80" alt="洗车中心正在清洗车辆">
+        <div class="hero-gallery-strip">
+            <img src="https://images.unsplash.com/photo-1597007066704-67bf2068d5b9?auto=format&fit=crop&w=500&q=80" alt="车辆泡沫清洗">
+            <img src="https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?auto=format&fit=crop&w=500&q=80" alt="车辆内饰护理">
         </div>
     </div>
 </section>
@@ -35,6 +28,7 @@
     <div class="grid four">
         {% for category in categories %}
         <article class="card">
+            <img class="card-image" src="{% if loop.index == 1 %}https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=700&q=80{% elif loop.index == 2 %}https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?auto=format&fit=crop&w=700&q=80{% elif loop.index == 3 %}https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=700&q=80{% else %}https://images.unsplash.com/photo-1605164599901-cf57f5520f8a?auto=format&fit=crop&w=700&q=80{% endif %}" alt="{{ category.name }}">
             <h3>{{ category.name }}</h3>
             <p>{{ category.description }}</p>
         </article>
