@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
+from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
 from app import crud
@@ -73,21 +74,21 @@ def submit_booking(
     remark: str = Form(""),
     db: Session = Depends(get_db),
 ):
-    payload = BookingCreate(
-        customer_name=customer_name,
-        phone=phone,
-        car_plate=car_plate,
-        car_model=car_model,
-        package_id=package_id,
-        booking_time=booking_time,
-        remark=remark,
-    )
     try:
+        payload = BookingCreate(
+            customer_name=customer_name,
+            phone=phone,
+            car_plate=car_plate,
+            car_model=car_model,
+            package_id=package_id,
+            booking_time=booking_time,
+            remark=remark,
+        )
         booking = crud.create_booking(db, payload)
-    except ValueError as exc:
+    except (ValueError, ValidationError) as exc:
         return templates.TemplateResponse(
             "booking.html",
-            context(request, packages=crud.get_packages(db), error=str(exc)),
+            context(request, packages=crud.get_packages(db), error="预约信息填写不完整或格式不正确，请检查后重新提交。"),
             status_code=400,
         )
     return RedirectResponse(f"/booking/success/{booking.id}", status_code=303)
