@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}后台首页 - {{ project_name }}{% endblock %}
+
+{% block content %}
+<section class="page-title">
+    <p class="eyebrow">Admin</p>
+    <h1>后台首页</h1>
+    <p>管理预约订单、套餐信息和门店运营状态。</p>
+</section>
+
+<section class="section">
+    <div class="stats">
+        <article>
+            <span>预约总数</span>
+            <strong>{{ booking_count }}</strong>
+        </article>
+        <article>
+            <span>待确认</span>
+            <strong>{{ pending_count }}</strong>
+        </article>
+        <article>
+            <span>套餐数量</span>
+            <strong>{{ package_count }}</strong>
+        </article>
+    </div>
+    <div class="section-heading">
+        <h2>最近预约</h2>
+        <a href="/admin/bookings">管理全部</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>客户</th>
+                    <th>套餐</th>
+                    <th>时间</th>
+                    <th>状态</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in recent_bookings %}
+                <tr>
+                    <td>{{ booking.customer.name }}</td>
+                    <td>{{ booking.package.name }}</td>
+                    <td>{{ booking.booking_time }}</td>
+                    <td>{{ booking.status }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">暂无预约</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

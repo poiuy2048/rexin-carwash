@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}预约管理 - {{ project_name }}{% endblock %}
+
+{% block content %}
+<section class="page-title">
+    <p class="eyebrow">Admin</p>
+    <h1>预约管理</h1>
+    <p>查看客户预约信息，并更新订单服务状态。</p>
+</section>
+
+<section class="section">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>编号</th>
+                    <th>客户</th>
+                    <th>电话</th>
+                    <th>车辆</th>
+                    <th>套餐</th>
+                    <th>预约时间</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>#{{ booking.id }}</td>
+                    <td>{{ booking.customer.name }}</td>
+                    <td>{{ booking.customer.phone }}</td>
+                    <td>{{ booking.customer.car_plate or booking.customer.car_model or "未填写" }}</td>
+                    <td>{{ booking.package.name }}</td>
+                    <td>{{ booking.booking_time }}</td>
+                    <td>{{ booking.status }}</td>
+                    <td>
+                        <form class="inline-form" method="post" action="/admin/bookings/{{ booking.id }}/status">
+                            <select name="status">
+                                <option {% if booking.status == "待确认" %}selected{% endif %}>待确认</option>
+                                <option {% if booking.status == "已确认" %}selected{% endif %}>已确认</option>
+                                <option {% if booking.status == "服务中" %}selected{% endif %}>服务中</option>
+                                <option {% if booking.status == "已完成" %}selected{% endif %}>已完成</option>
+                                <option {% if booking.status == "已取消" %}selected{% endif %}>已取消</option>
+                            </select>
+                            <button class="button secondary small" type="submit">更新</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8">暂无预约</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

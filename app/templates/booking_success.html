@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}预约成功 - {{ project_name }}{% endblock %}
+
+{% block content %}
+<section class="page-title success">
+    <p class="eyebrow">Success</p>
+    <h1>预约提交成功</h1>
+    <p>预约编号：#{{ booking.id }}，当前状态：{{ booking.status }}</p>
+    <a class="button primary" href="/packages">继续查看套餐</a>
+    <a class="button secondary" href="/admin/bookings">查看后台订单</a>
+</section>
+{% endblock %}

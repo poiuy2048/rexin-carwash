@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}在线预约 - {{ project_name }}{% endblock %}
+
+{% block content %}
+<section class="page-title">
+    <p class="eyebrow">Booking</p>
+    <h1>在线预约</h1>
+    <p>填写车辆和联系方式，门店会根据预约时间安排服务。</p>
+</section>
+
+<section class="section form-layout">
+    <form class="form-card" method="post" action="/booking">
+        {% if error %}
+        <div class="alert">{{ error }}</div>
+        {% endif %}
+        <label>
+            姓名
+            <input name="customer_name" required minlength="2" placeholder="请输入姓名">
+        </label>
+        <label>
+            手机号
+            <input name="phone" required placeholder="请输入手机号">
+        </label>
+        <label>
+            车牌号
+            <input name="car_plate" placeholder="例如：沪A12345">
+        </label>
+        <label>
+            车型
+            <input name="car_model" placeholder="例如：轿车 / SUV / MPV">
+        </label>
+        <label>
+            选择套餐
+            <select name="package_id" required>
+                {% for package in packages %}
+                <option value="{{ package.id }}">{{ package.name }} - ¥{{ "%.1f"|format(package.price) }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            预约时间
+            <input name="booking_time" required placeholder="例如：2026-05-13 14:30">
+        </label>
+        <label class="full">
+            备注
+            <textarea name="remark" rows="4" placeholder="可填写车况、特殊需求或到店时间说明"></textarea>
+        </label>
+        <button class="button primary" type="submit">提交预约</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}套餐分级 - {{ project_name }}{% endblock %}
+
+{% block content %}
+<section class="page-title">
+    <p class="eyebrow">Packages</p>
+    <h1>套餐分级</h1>
+    <p>从基础快洗到尊享护理，覆盖不同预算、车况和服务时长需求。</p>
+</section>
+
+<section class="section">
+    <div class="package-list">
+        {% for package in packages %}
+        <article class="package-row">
+            <div>
+                <div class="row-title">
+                    <h2>{{ package.name }}</h2>
+                    {% if package.is_recommended %}
+                    <span class="tag">推荐</span>
+                    {% endif %}
+                </div>
+                <p>{{ package.description }}</p>
+                <div class="meta">
+                    <span>{{ package.level }}级</span>
+                    <span>{{ package.duration_minutes }} 分钟</span>
+                    <span>{{ package.car_type }}</span>
+                </div>
+            </div>
+            <div class="row-action">
+                <strong>¥{{ "%.1f"|format(package.price) }}</strong>
+                <a class="button primary small" href="/booking">预约</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">专业洗车 · 快速预约 · 明码标价</p>
+        <h1>热心市民洗车中心</h1>
+        <p>为附近车主提供外观清洗、内饰清洁、精洗护理和打蜡镀膜服务。选择套餐，填写信息，即可完成预约。</p>
+        <div class="hero-actions">
+            <a class="button primary" href="/booking">立即预约</a>
+            <a class="button secondary" href="/packages">查看套餐</a>
+        </div>
+    </div>
+    <div class="hero-panel">
+        <div>
+            <strong>今日推荐</strong>
+            <span>标准焕新套餐</span>
+        </div>
+        <div>
+            <strong>最快服务</strong>
+            <span>20 分钟基础快洗</span>
+        </div>
+        <div>
+            <strong>订单状态</strong>
+            <span>后台实时管理</span>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-heading">
+        <h2>服务分类</h2>
+        <a href="/services">全部分类</a>
+    </div>
+    <div class="grid four">
+        {% for category in categories %}
+        <article class="card">
+            <h3>{{ category.name }}</h3>
+            <p>{{ category.description }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section band">
+    <div class="section-heading">
+        <h2>热门套餐</h2>
+        <a href="/packages">全部套餐</a>
+    </div>
+    <div class="grid two">
+        {% for package in packages %}
+        <article class="package-card">
+            <div>
+                <span class="tag">{{ package.level }}</span>
+                <h3>{{ package.name }}</h3>
+                <p>{{ package.description }}</p>
+            </div>
+            <div class="price">¥{{ "%.1f"|format(package.price) }}</div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

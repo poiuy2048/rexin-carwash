@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}项目分类 - {{ project_name }}{% endblock %}
+
+{% block content %}
+<section class="page-title">
+    <p class="eyebrow">Service Categories</p>
+    <h1>项目分类</h1>
+    <p>按洗车场景划分服务项目，方便客户快速找到适合车辆当前状态的服务。</p>
+</section>
+
+<section class="section">
+    <div class="grid two">
+        {% for category in categories %}
+        <article class="card service-card">
+            <span class="index">{{ "%02d"|format(loop.index) }}</span>
+            <h2>{{ category.name }}</h2>
+            <p>{{ category.description }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
