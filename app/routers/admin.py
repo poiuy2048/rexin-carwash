@@ -4,11 +4,11 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 
 from app import crud
-from app.config import PROJECT_NAME
+from app.config import BASE_DIR, PROJECT_NAME
 from app.database import get_db
 
 router = APIRouter(prefix="/admin", tags=["admin"])
-templates = Jinja2Templates(directory="app/templates")
+templates = Jinja2Templates(directory=BASE_DIR / "app" / "templates")
 BOOKING_STATUSES = {"待确认", "已确认", "服务中", "已完成", "已取消"}
 
 

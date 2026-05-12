@@ -5,13 +5,13 @@ from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
 from app import crud
-from app.config import PROJECT_NAME
+from app.config import BASE_DIR, PROJECT_NAME
 from app.database import get_db
 from app.models import Booking
 from app.schemas import BookingCreate
 
 router = APIRouter(tags=["pages"])
-templates = Jinja2Templates(directory="app/templates")
+templates = Jinja2Templates(directory=BASE_DIR / "app" / "templates")
 
 
 def context(request: Request, **kwargs):
